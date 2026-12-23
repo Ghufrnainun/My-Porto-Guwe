@@ -2452,7 +2452,7 @@ export function OsShell({
                         aria-label="Close"
                         onClick={() => closeWindow(win.id)}
                         className={cn(
-                          'relative flex h-[14px] w-[14px] items-center justify-center rounded-full ring-[0.5px] ring-inset ring-black/20 transition-transform duration-100 after:absolute after:-inset-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a84ff] active:scale-[0.96] enabled:active:brightness-75',
+                          'relative flex h-[14px] w-[14px] items-center justify-center rounded-full ring-[0.5px] ring-inset ring-black/20 transition-transform duration-100 after:absolute after:-inset-1 max-md:after:-inset-y-2.5 max-md:after:-left-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a84ff] active:scale-[0.96] enabled:active:brightness-75',
                           isFocused
                             ? 'bg-[#ff5f57]'
                             : 'bg-black/15 group-hover/lights:bg-[#ff5f57] dark:bg-white/20'
@@ -2469,7 +2469,7 @@ export function OsShell({
                         aria-label="Minimize"
                         onClick={() => minimizeWindow(win.id)}
                         className={cn(
-                          'relative flex h-[14px] w-[14px] items-center justify-center rounded-full ring-[0.5px] ring-inset ring-black/20 transition-transform duration-100 after:absolute after:-inset-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a84ff] active:scale-[0.96] enabled:active:brightness-75',
+                          'relative flex h-[14px] w-[14px] items-center justify-center rounded-full ring-[0.5px] ring-inset ring-black/20 transition-transform duration-100 after:absolute after:-inset-1 max-md:after:-inset-y-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a84ff] active:scale-[0.96] enabled:active:brightness-75',
                           isFocused
                             ? 'bg-[#febc2e]'
                             : 'bg-black/15 group-hover/lights:bg-[#febc2e] dark:bg-white/20'
@@ -2486,7 +2486,7 @@ export function OsShell({
                         aria-label={win.isMaximized ? 'Restore' : 'Maximize'}
                         onClick={() => toggleMaximize(win.id)}
                         className={cn(
-                          'relative flex h-[14px] w-[14px] items-center justify-center rounded-full ring-[0.5px] ring-inset ring-black/20 transition-transform duration-100 after:absolute after:-inset-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a84ff] active:scale-[0.96] enabled:active:brightness-75',
+                          'relative flex h-[14px] w-[14px] items-center justify-center rounded-full ring-[0.5px] ring-inset ring-black/20 transition-transform duration-100 after:absolute after:-inset-1 max-md:after:-inset-y-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a84ff] active:scale-[0.96] enabled:active:brightness-75',
                           isFocused
                             ? 'bg-[#28c840]'
                             : 'bg-black/15 group-hover/lights:bg-[#28c840] dark:bg-white/20'
@@ -2503,7 +2503,7 @@ export function OsShell({
                     {/* Window body (shielded from iframe pointer capture while dragging/resizing) */}
                     <div
                       className={cn(
-                        'relative min-h-0 flex-grow',
+                        'relative z-0 min-h-0 flex-grow',
                         isInteractingWindow && 'pointer-events-none'
                       )}
                     >
@@ -2557,7 +2557,7 @@ export function OsShell({
                           onPointerDown={(event) =>
                             startWindowResize(win.id, handle.dir, event)
                           }
-                          className={cn(' absolute z-30', handle.className)}
+                          className={cn('absolute z-30 hidden md:block', handle.className)}
                         />
                       ))}
                   </div>
