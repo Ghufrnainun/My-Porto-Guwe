@@ -1,4 +1,4 @@
-import { ExternalLink, FileText, Globe, Mail, StickyNote } from 'lucide-react';
+import { Coffee, ExternalLink, FileText, Globe, Mail, StickyNote } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Toolbar, SettingsGroup, SettingsRow } from '@/components/os/OsWindowChrome';
 import { useOsNote } from '@/components/os/OsShellContext';
@@ -182,6 +182,19 @@ export default function About() {
               </a>
             </dd>
 
+            <dt className="text-right font-medium text-black/45 dark:text-white/45">Saweria</dt>
+            <dd>
+              <a
+                href={profile.saweria}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[#0a84ff] hover:underline"
+              >
+                <span>saweria.co/Ghufrnainun</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </dd>
+
             <dt className="text-right font-medium text-black/45 dark:text-white/45">note</dt>
             <dd className="leading-relaxed text-black/75 dark:text-white/75">
               I build practical web products and tools where clean backend engineering and responsive interfaces meet.
@@ -276,6 +289,46 @@ export default function About() {
                     </div>
                   </SettingsRow>
                 ))}
+              </SettingsGroup>
+            </section>
+
+            <section>
+              <h2 className="mb-2 px-1 text-[12px] font-semibold uppercase tracking-wide text-black/45 dark:text-white/45">
+                Support
+              </h2>
+              <SettingsGroup>
+                <div className="flex flex-col items-center gap-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
+                    <div className="flex items-center gap-2">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#faae2b]/20 text-[#d98200] dark:text-[#faae2b]">
+                        <Coffee className="h-4 w-4" />
+                      </span>
+                      <span className="text-[14px] font-semibold text-black/90 dark:text-white">
+                        Traktir Kopi via Saweria
+                      </span>
+                    </div>
+                    <p className="mt-1.5 max-w-sm text-[12.5px] leading-relaxed text-black/65 dark:text-white/65">
+                      Enjoying my projects or portfolio? Scan the QR code or open Saweria to send a tip.
+                    </p>
+                    <a
+                      href={profile.saweria}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[#faae2b] px-3.5 py-1.5 text-[12.5px] font-semibold text-neutral-950 transition-colors hover:bg-[#f2a21c]"
+                    >
+                      <span>Buka Saweria</span>
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                  <div className="shrink-0 rounded-xl bg-white p-2.5 shadow-sm ring-1 ring-black/10">
+                    <img
+                      src="/saweria-qr.png"
+                      alt="QR Saweria Ghufron Ainun"
+                      className="h-32 w-32 rounded-md object-contain"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
               </SettingsGroup>
             </section>
           </div>

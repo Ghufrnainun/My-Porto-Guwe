@@ -13,6 +13,9 @@ import { useTheme } from 'next-themes';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   Check,
+  Coffee,
+  Copy,
+  ExternalLink,
   Globe,
   HelpCircle,
   Maximize2,
@@ -531,6 +534,7 @@ export function OsShell({
     readTrashSession(),
   );
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [saweriaCopied, setSaweriaCopied] = useState(false);
   const [power, setPower] = useState<OsPowerState>(() => {
     if (!lockScreen) return 'on';
     if (typeof window === 'undefined') return 'on';
@@ -2812,6 +2816,140 @@ export function OsShell({
                   >
                     <Search size={14} />
                   </button>
+                </div>
+
+                <div className="relative">
+                  <button
+                    type="button"
+                    aria-label={
+                      language === 'id'
+                        ? 'Traktir Kopi via Saweria'
+                        : 'Support via Saweria'
+                    }
+                    aria-expanded={openMenu === 'saweria'}
+                    title={
+                      language === 'id'
+                        ? 'Traktir Kopi (Saweria)'
+                        : 'Buy me a coffee (Saweria)'
+                    }
+                    onClick={() => {
+                      const opening = openMenu !== 'saweria';
+                      playPanelOpenSound(opening);
+                      setOpenMenu(opening ? 'saweria' : null);
+                    }}
+                    onMouseEnter={() => openMenu && setOpenMenu('saweria')}
+                    className={cn(
+                      'flex h-6 cursor-default items-center rounded-full px-2 transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80',
+                      openMenu === 'saweria' && 'bg-white/20'
+                    )}
+                  >
+                    <Coffee size={14} />
+                  </button>
+
+                  <AnimatePresence>
+                    {openMenu === 'saweria' && (
+                      <motion.div
+                        initial={
+                          reduceMotion
+                            ? { opacity: 0 }
+                            : { opacity: 0, scale: 0.96, y: -4 }
+                        }
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={
+                          reduceMotion
+                            ? { opacity: 0 }
+                            : {
+                                opacity: 0,
+                                scale: 0.97,
+                                y: -3,
+                                transition: {
+                                  duration: 0.12,
+                                  ease: [0.22, 1, 0.36, 1],
+                                },
+                              }
+                        }
+                        transition={{
+                          duration: 0.16,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        style={{ transformOrigin: 'top right' }}
+                        className="absolute right-0 top-full z-50 mt-1 w-64 max-w-[calc(100vw-1rem)] space-y-3 rounded-[22px] bg-[#f4f2f5]/90 p-3.5 font-normal text-black shadow-[0_12px_40px_rgba(0,0,0,0.35),inset_0_0_0_0.5px_rgba(255,255,255,0.25)] backdrop-blur-2xl backdrop-saturate-150 [text-shadow:none] dark:bg-[#2a2429]/85 dark:text-white"
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#faae2b]/20 text-[#d98200] dark:bg-[#faae2b]/20 dark:text-[#faae2b]">
+                            <Coffee size={16} />
+                          </span>
+                          <div className="min-w-0">
+                            <div className="text-[13px] font-semibold leading-tight">
+                              {language === 'id'
+                                ? 'Traktir Kopi'
+                                : 'Buy Me a Coffee'}
+                            </div>
+                            <div className="truncate text-[11px] opacity-60">
+                              saweria.co/Ghufrnainun
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex flex-col items-center rounded-[14px] bg-white p-3 shadow-inner ring-1 ring-black/5">
+                          <img
+                            src="/saweria-qr.png"
+                            alt="QR Saweria Ghufron Ainun"
+                            className="h-44 w-44 rounded-lg object-contain"
+                            loading="lazy"
+                          />
+                          <span className="mt-1.5 text-[10.5px] font-medium text-neutral-500">
+                            {language === 'id'
+                              ? 'Scan QRIS / e-wallet via Saweria'
+                              : 'Scan QR via Saweria'}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <a
+                            href={profile.saweria}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setOpenMenu(null)}
+                            className="flex flex-1 items-center justify-center gap-1.5 rounded-[10px] bg-[#faae2b] px-3 py-1.5 text-[12px] font-semibold text-neutral-950 transition-colors hover:bg-[#f2a21c] active:scale-[0.98]"
+                          >
+                            <span>
+                              {language === 'id'
+                                ? 'Buka Saweria'
+                                : 'Open Saweria'}
+                            </span>
+                            <ExternalLink size={12} />
+                          </a>
+                          <button
+                            type="button"
+                            aria-label={
+                              language === 'id'
+                                ? 'Salin link Saweria'
+                                : 'Copy Saweria link'
+                            }
+                            onClick={() => {
+                              void navigator.clipboard
+                                ?.writeText(profile.saweria)
+                                .then(() => {
+                                  setSaweriaCopied(true);
+                                  window.setTimeout(
+                                    () => setSaweriaCopied(false),
+                                    1800
+                                  );
+                                });
+                            }}
+                            className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-[10px] bg-black/8 text-neutral-800 transition-colors hover:bg-black/15 active:scale-[0.97] dark:bg-white/10 dark:text-white dark:hover:bg-white/15"
+                          >
+                            {saweriaCopied ? (
+                              <Check size={13} className="text-emerald-500" />
+                            ) : (
+                              <Copy size={13} />
+                            )}
+                          </button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
 
                 <div className="relative">

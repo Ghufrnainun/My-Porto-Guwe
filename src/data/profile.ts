@@ -18,6 +18,7 @@ export const profile = {
   website: 'https://ghufronainun.tech',
   github: 'https://github.com/Ghufrnainun',
   linkedin: 'https://www.linkedin.com/in/ghufronainunnajib/',
+  saweria: 'https://saweria.co/Ghufrnainun',
 } as const;
 
 export const education = {
